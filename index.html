@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Maze Lab — generation &amp; pathfinding, visualized</title>
+    <meta
+      name="description"
+      content="Watch maze generation and pathfinding algorithms run, step by step. Zero dependencies."
+    />
+    <link rel="stylesheet" href="style.css" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><text y='14' font-size='14'>🧭</text></svg>"
+    />
+  </head>
+  <body>
+    <main class="app">
+      <header class="masthead">
+        <h1>Maze&nbsp;Lab</h1>
+        <p class="tagline">
+          Generate a maze, then watch a pathfinder solve it — one cell at a time.
+        </p>
+      </header>
+
+      <section class="stage">
+        <canvas id="canvas" aria-label="maze visualization"></canvas>
+        <div id="hint" class="hint">
+          Left-click to move the <b class="start-dot">start</b>, right-click to
+          move the <b class="goal-dot">goal</b>.
+        </div>
+      </section>
+
+      <section class="panel" aria-label="controls">
+        <div class="control">
+          <label for="generator">Generator</label>
+          <select id="generator"></select>
+        </div>
+
+        <div class="control">
+          <label for="solver">Solver</label>
+          <select id="solver"></select>
+        </div>
+
+        <div class="control">
+          <label for="density">Cell size <span id="densityVal" class="muted"></span></label>
+          <input id="density" type="range" min="10" max="46" step="2" value="24" />
+        </div>
+
+        <div class="control">
+          <label for="speed">Speed <span id="speedVal" class="muted"></span></label>
+          <input id="speed" type="range" min="1" max="100" step="1" value="55" />
+        </div>
+
+        <div class="buttons">
+          <button id="generate" class="primary">Generate ⟳</button>
+          <button id="solve" disabled>Solve →</button>
+          <button id="stop" class="ghost" disabled>Stop</button>
+        </div>
+
+        <dl class="stats">
+          <div><dt>Status</dt><dd id="status">—</dd></div>
+          <div><dt>Visited</dt><dd id="visited">0</dd></div>
+          <div><dt>Path length</dt><dd id="pathlen">0</dd></div>
+        </dl>
+      </section>
+
+      <footer class="colophon">
+        <span>Zero dependencies · pure ES modules · verified algorithm core.</span>
+        <span class="muted">Tip: press <kbd>G</kbd> to generate, <kbd>S</kbd> to solve.</span>
+      </footer>
+    </main>
+
+    <script type="module" src="src/app.js"></script>
+  </body>
+</html>

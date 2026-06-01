@@ -1,0 +1,12 @@
+{
+  "name": "maze-lab",
+  "version": "1.0.0",
+  "description": "A zero-dependency maze generation and pathfinding visualizer that runs in the browser, with a verified algorithm core.",
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "serve": "node server.js"
+  },
+  "keywords": ["maze", "pathfinding", "a-star", "dijkstra", "visualizer", "algorithms"],
+  "license": "MIT"
+}
